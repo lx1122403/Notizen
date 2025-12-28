@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moderne Bibliothek</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1720;
+  --card:#121722;
+  --muted:#9aa4b2;
+  --accent:#7c5cff;
+  --accent-2:#23d5ab;
+  --glass: rgba(255,255,255,0.03);
+  --glass-strong: rgba(255,255,255,0.04);
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  padding:28px;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.08), transparent 8%),
+    radial-gradient(900px 500px at 90% 90%, rgba(35,213,171,0.06), transparent 8%),
+    var(--bg);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container { max-width:760px; margin:0 auto; }
+
+/* Header */
+.header {
+  display:flex; align-items:center; gap:16px; justify-content:space-between;
+  margin-bottom:20px;
+}
+.brand {
+  display:flex; gap:12px; align-items:center;
+}
+.logo {
+  width:54px; height:54px; border-radius:12px;
+  background: linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700;
+  box-shadow: 0 8px 30px rgba(124,92,255,0.12);
+}
+.title { font-size:1.4rem; font-weight:700; letter-spacing:0.2px; }
+.subtitle { color:var(--muted); font-size:0.9rem; }
+
+/* layout */
+.controls { display:flex; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+.search {
+  flex:1 1 320px;
+  background:var(--glass);
+  padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+  color:inherit;
+}
+.form {
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:16px; border-radius:12px; box-shadow:0 6px 20px rgba(2,6,23,0.6); margin-bottom:18px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* inputs/buttons */
+input, button, select, textarea {
+  padding:12px; margin:8px 0; width:100%; box-sizing:border-box; border-radius:12px; border:none; font-size:1rem;
+  background:transparent; color:inherit;
+}
+input::placeholder, textarea::placeholder { color:rgba(230,238,248,0.45); }
+textarea { resize:vertical; min-height:68px; }
+
+/* primary button */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  padding:12px 16px; color:white; border-radius:14px; font-weight:600; cursor:pointer;
+  border:none; box-shadow:0 8px 24px rgba(124,92,255,0.14); transition:transform .14s ease, box-shadow .14s;
+}
+.btn:active{ transform:translateY(1px) }
+.ghost {
+  background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted);
+}
+
+/* dashboard */
+.dashboard { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; margin-bottom:20px; }
+.dash-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:14px; border-radius:12px; text-align:center; box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.dash-card p { margin:6px 0; color:var(--muted); font-size:0.9rem; }
+.dash-card strong { display:block; font-size:1.2rem; margin-top:6px; color:#fff }
+
+/* book cards */
+.books-grid { display:grid; grid-template-columns: 1fr; gap:14px; }
+.book {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:18px; padding:16px; box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+  transition:transform .18s ease, box-shadow .18s;
+}
+.book:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(2,6,23,0.7) }
+
+.book-header { display:flex; justify-content:space-between; align-items:center; cursor:pointer; gap:12px; }
+.book-header h3 { margin:0; font-size:1.15rem; font-weight:700; }
+.favorite { color: gold; font-size:1.2rem; cursor:pointer; margin-left:6px; }
+
+.book-body { display:grid; grid-template-columns: 1fr 110px; gap:12px; align-items:start; margin-top:12px; }
+.book-info p { margin:4px 0; color:var(--muted); font-size:0.95rem; }
+.cover { width:100%; max-width:110px; border-radius:12px; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.5); }
+
+/* progress */
+.progress-bar {
+  background: rgba(255,255,255,0.03); border-radius:12px; height:14px; margin-top:8px; overflow:hidden;
+}
+.progress { height:100%; width:0%; background: linear-gradient(90deg,var(--accent-2),var(--accent)); transition: width 0.6s; border-radius:12px; }
+
+/* buttons */
+.buttons { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.buttons .btn { flex:1; font-size:0.95rem; padding:10px; border-radius:12px; }
+
+/* notes */
+.note-container {
+  display:flex; flex-wrap:wrap; gap:8px; max-height:120px; overflow-y:auto; margin-top:10px;
+}
+.note {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color:#dfe9f7; padding:8px 10px; border-radius:12px; font-size:0.9rem; display:flex; align-items:center; gap:8px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.delete-note { background:#ef4444; color:white; padding:6px 8px; font-size:0.8rem; border:none; border-radius:10px; cursor:pointer; }
+
+/* small helpers */
+.hidden { display:none; }
+.meta { color:var(--muted); font-size:0.85rem; margin-top:6px; }
+.small { font-size:0.85rem; color:var(--muted); }
+
+/* responsive */
+@media (max-width:640px){
+  .book-body { grid-template-columns: 1fr; }
+  .dashboard { grid-template-columns: 1fr 1fr; }
+  .controls { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <div class="title">Meine Bibliothek</div>
+        <div class="subtitle">Leseverlauf, Notizen & Favoriten</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="btn ghost" onclick="localStorage.clear(); books=[]; saveBooks(); renderBooks();">Zurücksetzen</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="searchQuery" class="search" type="text" placeholder="Suche Titel, Autor, Genre oder Notizen" oninput="renderBooks()">
+  </div>
+
+  <div id="dashboard" class="dashboard"></div>
+
+  <div class="form">
+    <h2 style="margin:0 0 8px 0;">Buch hinzufügen</h2>
+    <input type="text" id="bookTitle" placeholder="Buchtitel">
+    <input type="text" id="bookAuthor" placeholder="Autor">
+    <input type="text" id="bookGenre" placeholder="Genre/Kategorie">
+    <input type="number" id="bookPages" placeholder="Gesamtseitenzahl" min="1">
+    <input type="text" id="bookCover" placeholder="Cover URL (optional)">
+    <div style="display:flex; gap:8px; margin-top:8px;">
+      <button onclick="addBook()" class="btn" style="flex:1">Buch hinzufügen</button>
+      <button onclick="renderBooks()" class="btn ghost" style="flex:0 0 120px">Aktualisieren</button>
+    </div>
+  </div>
+
+  <div class="books-grid" id="booksList"></div>
+</div>
+
+<script>
+let books = JSON.parse(localStorage.getItem('books') || '[]');
+function saveBooks(){ localStorage.setItem('books',JSON.stringify(books)); }
+
+function addBook(){
+  const title=document.getElementById('bookTitle').value.trim();
+  const author=document.getElementById('bookAuthor').value.trim();
+  const genre=document.getElementById('bookGenre').value.trim();
+  const totalPages=parseInt(document.getElementById('bookPages').value);
+  const cover=document.getElementById('bookCover').value.trim();
+  if(!title||!author||isNaN(totalPages)||totalPages<=0) return alert('Bitte Titel, Autor und gültige Seitenzahl eingeben!');
+  const book={title,author,genre,cover,totalPages,currentPage:0,notes:[],createdAt:Date.now(),favorite:false};
+  books.push(book); saveBooks();
+  document.getElementById('bookTitle').value=''; document.getElementById('bookAuthor').value=''; document.getElementById('bookGenre').value=''; document.getElementById('bookPages').value=''; document.getElementById('bookCover').value='';
+  renderBooks();
+}
+
+// ---------------- Slider + Stepper Logik ----------------
+function changePage(index, delta, type){
+  const slider = document.getElementById(`${type}Slider${index}`);
+  let value = parseInt(slider.value) + delta;
+  const max = parseInt(slider.max);
+  const min = parseInt(slider.min);
+  if(value>max) value=max;
+  if(value<min) value=min;
+  slider.value = value;
+  document.getElementById(`${type}Display${index}`).innerText = value;
+  if(type==='progress') books[index].currentPage = value;
+}
+function sliderUpdate(index, type){
+  const slider = document.getElementById(`${type}Slider${index}`);
+  const display = document.getElementById(`${type}Display${index}`);
+  slider.oninput = ()=>{
+    display.innerText = slider.value;
+    if(type==='progress') books[index].currentPage = parseInt(slider.value);
+    saveBooks();
+  }
+}
+// --------------------------------------------------------
+
+function addNote(index){
+  const book = books[index];
+  const noteDiv = document.createElement('div');
+  noteDiv.style.marginTop = '12px';
+  noteDiv.innerHTML = `
+    <p class="small">Seite: <span id="noteDisplay${index}">${book.currentPage}</span> / ${book.totalPages}</p>
+    <input type="range" id="noteSlider${index}" min="1" max="${book.totalPages}" value="${book.currentPage}" style="width:100%; margin-bottom:10px;">
+    <div style="display:flex; justify-content:center; gap:10px; margin-bottom:8px;">
+      <button class="btn ghost" onclick="changePage(${index},-1,'note')">-</button>
+      <button class="btn ghost" onclick="changePage(${index},1,'note')">+</button>
+    </div>
+    <textarea id="noteText${index}" placeholder="Deine Notiz"></textarea>
+    <input type="text" id="noteTag${index}" placeholder="Kategorie/Tag (optional)">
+    <div style="display:flex; gap:8px; margin-top:8px;">
+      <button id="saveNoteBtn${index}" class="btn" style="flex:1">Notiz speichern</button>
+      <button id="cancelNoteBtn${index}" class="btn ghost" style="flex:0 0 120px">Abbrechen</button>
+    </div>
+  `;
+  const bookDiv = document.getElementById('bookDiv'+index);
+  bookDiv.appendChild(noteDiv);
+  sliderUpdate(index,'note');
+
+  document.getElementById(`saveNoteBtn${index}`).onclick = ()=>{
+    const pageNum = parseInt(document.getElementById(`noteSlider${index}`).value);
+    const text = document.getElementById(`noteText${index}`).value.trim();
+    const tag = document.getElementById(`noteTag${index}`).value.trim();
+    if(!text) return alert('Bitte Notiz eingeben!');
+    book.notes.push({page:pageNum,text,tag});
+    book.notes.sort((a,b)=>a.page-b.page);
+    if(pageNum>book.currentPage) book.currentPage = pageNum;
+    saveBooks(); renderBooks();
+  };
+  document.getElementById(`cancelNoteBtn${index}`).onclick = ()=>{ noteDiv.remove(); };
+}
+
+function updateProgress(index){
+  const book = books[index];
+  const newDiv = document.createElement('div');
+  newDiv.style.marginTop = '12px';
+  newDiv.innerHTML = `
+    <p class="small">Seite: <span id="progressDisplay${index}">${book.currentPage}</span> / ${book.totalPages}</p>
+    <input type="range" id="progressSlider${index}" min="0" max="${book.totalPages}" value="${book.currentPage}" style="width:100%; margin-bottom:10px;">
+    <div style="display:flex; justify-content:center; gap:10px; margin-bottom:8px;">
+      <button class="btn ghost" onclick="changePage(${index},-1,'progress')">-</button>
+      <button class="btn ghost" onclick="changePage(${index},1,'progress')">+</button>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="saveBooks()">Speichern</button>
+    </div>
+  `;
+  const bookDiv = document.getElementById('bookDiv'+index);
+  bookDiv.appendChild(newDiv);
+  sliderUpdate(index,'progress');
+}
+
+function toggleFavorite(index){ books[index].favorite=!books[index].favorite; saveBooks(); renderBooks(); }
+function deleteBook(index){ if(confirm(`Buch "${books[index].title}" wirklich löschen?`)){ books.splice(index,1); saveBooks(); renderBooks(); } }
+function deleteNote(bookIndex,noteIndex){ if(confirm(`Notiz auf Seite ${books[bookIndex].notes[noteIndex].page} löschen?`)){ books[bookIndex].notes.splice(noteIndex,1); saveBooks(); renderBooks(); } }
+
+function renderDashboard(){
+  const dash=document.getElementById('dashboard'); const totalBooks=books.length;
+  if(totalBooks===0){ dash.innerHTML='<div class="dash-card"><p>Keine Bücher vorhanden.</p></div>'; return; }
+  const totalPages=books.reduce((sum,b)=>sum+b.totalPages,0); const totalRead=books.reduce((sum,b)=>sum+b.currentPage,0);
+  const totalNotes=books.reduce((sum,b)=>sum+b.notes.length,0); const avgProgress=(totalRead/totalPages*100||0).toFixed(1);
+  const estimatedTime=Math.round(totalRead*2);
+  dash.innerHTML=`
+    <div class="dash-card"><p>Bücher</p><strong>${totalBooks}</strong></div>
+    <div class="dash-card"><p>Notizen</p><strong>${totalNotes}</strong></div>
+    <div class="dash-card"><p>Geschätzte Lesezeit</p><strong>${estimatedTime} min</strong></div>
+    <div class="dash-card"><p>Gesamtfortschritt</p>
+      <div class="progress-bar" style="margin-top:8px"><div class="progress" style="width:${avgProgress}%"></div></div>
+      <p class="small" style="margin-top:8px">${avgProgress}%</p>
+    </div>
+  `;
+}
+
+function renderBooks(){
+  renderDashboard(); const query=document.getElementById('searchQuery').value.toLowerCase(); const booksList=document.getElementById('booksList'); booksList.innerHTML='';
+  books.sort((a,b)=>b.createdAt-a.createdAt||b.favorite-b.favorite);
+  books.forEach((book,index)=>{
+    if(query && !(
+      book.title.toLowerCase().includes(query) ||
+      book.author.toLowerCase().includes(query) ||
+      book.genre.toLowerCase().includes(query) ||
+      book.notes.some(n=>n.text.toLowerCase().includes(query)||n.tag.toLowerCase().includes(query))
+    )) return;
+    const div=document.createElement('div'); div.className='book'; div.id='bookDiv'+index;
+    const progressPercent=Math.round((book.currentPage/book.totalPages)*100)||0;
+    div.innerHTML=`
+      <div class="book-header" onclick="this.nextElementSibling.classList.toggle('hidden')">
+        <h3>${book.title}</h3>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="small">${book.author}</span>
+          ${book.favorite?'<span class="favorite">★</span>':''}
+        </div>
+      </div>
+      <div class="book-body">
+        <div class="book-info">
+          <p class="meta">Genre: ${book.genre || '—'}</p>
+          <p class="meta">Seite ${book.currentPage} von ${book.totalPages}</p>
+          <div class="progress-bar"><div class="progress" style="width:${progressPercent}%"></div></div>
+          <div class="buttons" style="margin-top:12px">
+            <button class="btn" onclick="addNote(${index})">Notiz hinzufügen</button>
+            <button class="btn ghost" onclick="updateProgress(${index})">Fortschritt</button>
+            <button class="btn ghost" onclick="toggleFavorite(${index})">Favorit</button>
+            <button class="btn ghost" onclick="deleteBook(${index})">Löschen</button>
+          </div>
+        </div>
+        ${book.cover?`<img src="${book.cover}" class="cover" alt="Cover">`:`<div style="width:110px;height:150px;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600">No Cover</div>`}
+      </div>
+      <div class="note-container"></div>
+    `;
+    const noteContainer = div.querySelector('.note-container');
+    book.notes.forEach((note,noteIndex)=>{
+      const noteDiv=document.createElement('span'); noteDiv.className='note';
+      noteDiv.innerHTML=`<span style="font-weight:600">${note.text}</span> <span class="small" style="opacity:0.8">(${note.tag || 'Allgemein'} • S.${note.page})</span> <button class="delete-note" onclick="deleteNote(${index},${noteIndex})">✕</button>`;
+      noteContainer.appendChild(noteDiv);
+    });
+    booksList.appendChild(div);
+  });
+}
+
+renderBooks();
+</script>
+</body>
+</html>
